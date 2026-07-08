@@ -1,0 +1,10 @@
+allowBuilds:
+    '@parcel/watcher': true
+    '@tsparticles/engine': true
+    esbuild: true
+    vue-demi: true
+onlyBuiltDependencies:
+    - '@tailwindcss/oxide'
+    - '@tsparticles/engine'
+    - esbuild
+    - vue-demi

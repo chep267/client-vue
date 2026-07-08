@@ -4,6 +4,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "prepare": "husky",
         "test": "vitest",
         "dev": "vite",
         "dev-server": "cd ../express-server && pnpm dev",
@@ -12,10 +13,9 @@
         "preview": "vite preview",
         "lint": "eslint . --fix",
         "format": "prettier --write .",
-        "update-all": "rm -rf node_modules && pnpm up --latest",
-        "deploy": "pnpm build && gh-pages -d dist",
-        "analyze": "open dist/stats.html",
-        "check-code": "node script/check-coding-rules.ts"
+        "clean": "tsc --build --clean && rimraf node_modules && rimraf pnpm-lock.yaml",
+        "check-code": "node scripts/check-coding-rules.ts",
+        "generate-module": "node scripts/generate-module.ts"
     },
     "dependencies": {
         "@mdi/js": "^7.4.47",
@@ -43,6 +43,8 @@
         "vuetify": "^4.1.3"
     },
     "devDependencies": {
+        "@commitlint/cli": "^21.2.0",
+        "@commitlint/config-conventional": "^21.2.0",
         "@tailwindcss/vite": "^4.3.2",
         "@testing-library/jest-dom": "^6.9.1",
         "@testing-library/vue": "^8.1.0",
@@ -59,7 +61,9 @@
         "@vue/tsconfig": "^0.9.1",
         "eslint": "^10.6.0",
         "eslint-plugin-vue": "^10.9.2",
+        "husky": "^9.1.7",
         "jsdom": "^29.1.1",
+        "lint-staged": "^17.0.8",
         "prettier": "^3.9.4",
         "prettier-plugin-tailwindcss": "^0.8.0",
         "rimraf": "^6.1.3",
@@ -74,5 +78,14 @@
         "vite-tsconfig-paths": "^6.1.1",
         "vitest": "^4.1.10",
         "vue-tsc": "^3.3.6"
+    },
+    "lint-staged": {
+        "src/**/*.{js,jsx,ts,tsx,vue}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "src/**/*.{json,css,scss,md}": [
+            "prettier --write"
+        ]
     }
 }
