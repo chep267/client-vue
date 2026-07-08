@@ -8,7 +8,7 @@
 import { createI18n } from 'vue-i18n';
 
 /** constants */
-import { LocaleObject } from '@module-base/constants/LocaleObject';
+import { AppLocale } from '@module-base/constants/config';
 
 /** utils */
 import { getDeviceLanguage } from '@module-base/utils/getDeviceLanguage';
@@ -16,30 +16,30 @@ import { getDeviceLanguage } from '@module-base/utils/getDeviceLanguage';
 /** lang default */
 import { en } from '@src/langs/en';
 
-type TypeMessageModule = Record<App.ModuleBase.Data.TypeLocale, App.ModuleBase.Data.TypeMessages>;
+type TypeMessageModule = Record<App.ModuleBase.Data.Locale, App.ModuleBase.Data.LanguageMessages>;
 
 const localeLoaders = import.meta.glob<TypeMessageModule>('/src/langs/*.ts', { eager: false });
 const messagesCache = { en } as TypeMessageModule;
 const pendingPromises = {} as Record<
-    App.ModuleBase.Data.TypeLocale,
-    Promise<App.ModuleBase.Data.TypeMessages> | undefined
+    App.ModuleBase.Data.Locale,
+    Promise<App.ModuleBase.Data.LanguageMessages> | undefined
 >;
 
 const defaultLocale = getDeviceLanguage();
 
 export const i18n = createI18n({
     legacy: false,
-    locale: LocaleObject.en as string,
+    locale: AppLocale.en as string,
     globalInjection: true,
-    fallbackLocale: LocaleObject.en,
-    availableLocales: Object.values(LocaleObject),
+    fallbackLocale: AppLocale.en,
+    availableLocales: Object.values(AppLocale),
     messages: messagesCache,
     escapeParameterHtml: true,
     warnHtmlMessage: false,
 });
 
-export async function getMessage(locale: App.ModuleBase.Data.TypeLocale): Promise<any> {
-    const updateMessage = (data: App.ModuleBase.Data.TypeMessages) => {
+export async function getMessage(locale: App.ModuleBase.Data.Locale): Promise<any> {
+    const updateMessage = (data: App.ModuleBase.Data.LanguageMessages) => {
         i18n.global.setLocaleMessage(locale, data);
         i18n.global.locale.value = locale;
         document.querySelector('html')?.setAttribute('lang', locale);

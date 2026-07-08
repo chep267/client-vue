@@ -12,15 +12,12 @@ import dayjs from 'dayjs';
 import { useI18n } from 'vue-i18n';
 
 /** constants */
-import { AppScreenSize } from '@module-base/constants/AppScreenSize';
-import { AppSiderState } from '@module-base/constants/AppSiderState';
 import { CalendarDisplay } from '@module-calendar/constants/CalendarDisplay';
 
 /** utils */
 import { genMatrixCalendarDayJS, reverseMatrix } from '@module-calendar/utils/calendarServices';
 
 /** hooks */
-import { useSiderStore } from '@module-base/stores/useSiderStore';
 import { useCalendarStore } from '@module-calendar/hooks/useCalendarStore';
 
 /** types */
@@ -32,20 +29,18 @@ const emits = defineEmits<{
 }>();
 
 const { locale } = useI18n();
-const siderStore = useSiderStore();
 const calendarStore = useCalendarStore();
 
-const { siderState } = storeToRefs(siderStore);
 const { display, day, isOnlyMonth } = storeToRefs(calendarStore);
 
-const tableHeight = computed(() => {
-    const headerHeight = AppScreenSize.HeaderHeight;
-    const appBarMiniHeight = siderState.value === AppSiderState.hidden ? AppScreenSize.AppBarMiniHeight : 0;
-    const calendarSelectHeight = AppScreenSize.CalendarSelectHeight;
-    const paddingHeight = 32;
-    const borderHeight = 2;
-    return `calc(100vh - ${headerHeight + appBarMiniHeight + calendarSelectHeight + paddingHeight + borderHeight}px)`;
-});
+// const tableHeight = computed(() => {
+//     const headerHeight = AppScreenSize.HeaderHeight;
+//     const appBarMiniHeight = siderState.value === AppSiderState.hidden ? AppScreenSize.AppBarMiniHeight : 0;
+//     const calendarSelectHeight = AppScreenSize.CalendarSelectHeight;
+//     const paddingHeight = 32;
+//     const borderHeight = 2;
+//     return `calc(100vh - ${headerHeight + appBarMiniHeight + calendarSelectHeight + paddingHeight + borderHeight}px)`;
+// });
 
 const data = computed(() => {
     const matrixCalendar = genMatrixCalendarDayJS(day.value, display.value);
@@ -101,11 +96,10 @@ const headers = computed<VDataTableVirtual['$props']['headers']>(() => {
 
 <template>
     <v-data-table-virtual
-        class="scrollbar-custom rounded-none"
+        class="scrollbar-custom scrollbar-thin rounded-none"
         fixed-header
         :headers="headers"
         :items="data"
-        :height="tableHeight"
     />
 </template>
 

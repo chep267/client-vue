@@ -5,27 +5,30 @@
  */
 
 /** types */
-import type { TypeUser } from '@module-user/types';
+import type { ApiResponse } from '@module-base/types/api.d';
+import type { User } from '@module-user/types/data.d';
 
-export interface TypeApiAuth {
+/** * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/** api auth */
+export interface AuthService {
     Signin: {
         Payload: { email: string; password: string };
-        Response: App.ModuleBase.Api.Response<{ user: TypeUser; token: { exp: number } }>;
+        Response: ApiResponse<User, { token: { exp: number; value: string } }>;
     };
     Signout: {
-        Payload: { uid: string };
-        Response: App.ModuleBase.Api.Response<null>;
+        Payload: void;
+        Response: ApiResponse<null>;
     };
     Restart: {
-        Payload: { uid: string };
-        Response: App.ModuleBase.Api.Response<{ user: TypeUser; token: { exp: number } }>;
+        Payload: void;
+        Response: ApiResponse<User, { token: { exp: number; value: string } }>;
     };
     Register: {
         Payload: { email: string; password: string };
-        Response: App.ModuleBase.Api.Response<null>;
+        Response: ApiResponse<null>;
     };
     Recover: {
         Payload: { email: string };
-        Response: App.ModuleBase.Api.Response<null>;
+        Response: ApiResponse<null>;
     };
 }

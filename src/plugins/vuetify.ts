@@ -17,7 +17,7 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
 import { customSVGs } from '@module-base/icons';
 
 /** constants */
-import { LocaleObject } from '@module-base/constants/LocaleObject';
+import { AppLocale } from '@module-base/constants/config';
 
 /** utils */
 import { i18n } from '@module-base/utils/i18n';
@@ -26,7 +26,6 @@ import { getDeviceLanguage } from '@module-base/utils/getDeviceLanguage';
 
 /** styles */
 import '@src/styles/layers.css';
-import '@src/styles/tailwind.css';
 import 'vuetify/styles';
 
 export const vuetify = createVuetify({
@@ -49,8 +48,20 @@ export const vuetify = createVuetify({
     },
     locale: {
         locale: getDeviceLanguage(),
-        fallback: LocaleObject.en,
+        fallback: AppLocale.en,
         messages: { en, vi },
         adapter: createVueI18nAdapter({ i18n, useI18n }),
+    },
+    display: {
+        mobileBreakpoint: 'md',
+        thresholds: {
+            // repeated in tailwind.css and settings.scss
+            xs: 0,
+            sm: 600,
+            md: 960,
+            lg: 1280,
+            xl: 1920,
+            xxl: 2560,
+        },
     },
 });

@@ -8,21 +8,18 @@
 /** libs */
 import { mdiBell } from '@mdi/js';
 
-/** constants */
-import { AppNotifyColor } from '@module-base/constants/AppNotifyColor';
-
 /** hooks */
-import { useNotifyStore } from '@module-base/stores/useNotifyStore';
+import { useToastStore } from '@module-base/stores/useToastStore';
 
-const notifyStore = useNotifyStore();
+const toast = useToastStore();
 </script>
 
 <template>
     <v-btn
-        aria-label="show tooltip developer mode"
+        aria-label="tooltip-developer"
         variant="text"
-        class="text-inherit"
+        class="size-10 text-inherit **:[i]:size-5"
         :icon="mdiBell"
-        @click.stop="notifyStore.show({ color: AppNotifyColor.warning })"
+        @click.stop="toast.warning()"
     />
 </template>

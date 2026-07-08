@@ -10,12 +10,12 @@ import { computed } from 'vue';
 import { useTheme } from 'vuetify';
 
 /** constants */
-import { ThemeObject } from '@module-base/constants/ThemeObject';
-import { optionsLight, optionsDark } from '@module-base/constants/ParticleOptions';
+import { AppTheme } from '@module-base/constants/config';
+import { optionsLight, optionsDark } from '@module-base/constants/option';
 
 const theme = useTheme();
 
-const isDarkTheme = computed(() => theme.global.name.value === ThemeObject.dark);
+const isDarkTheme = computed(() => theme.global.name.value === AppTheme.dark);
 </script>
 
 <template>

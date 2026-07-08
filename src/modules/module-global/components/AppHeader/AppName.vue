@@ -6,11 +6,11 @@
  */
 
 /** constants */
-import { AppEnv } from '@module-base/constants/AppEnv';
+import { AppEnv } from '@module-base/constants/env';
 </script>
 
 <template>
-    <router-link v-once to="/">
+    <router-link v-once data-slot="app-name" to="/" class="font-bold">
         {{ AppEnv.appName }}
     </router-link>
 </template>

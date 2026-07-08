@@ -11,14 +11,14 @@ import { Form } from 'vee-validate';
 import clsx from 'clsx';
 
 /** constants */
-import { AppRegex } from '@module-base/constants/AppRegex';
-import { AppTimer } from '@module-base/constants/AppTimer';
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
+import { AppRegex } from '@module-base/constants/regex';
+import { AppTimer } from '@module-base/constants/config';
+import { AuthLanguage } from '@module-auth/constants/language';
 
 /** utils */
 import { focusInput } from '@module-base/utils/focusInput';
 import { delay } from '@module-base/utils/delay';
-import { isCallApiErrorByClient } from '@module-base/utils/isClientCallApiError';
+import { isClientError } from '@module-base/utils/axiosHelper';
 
 /** hooks */
 import { useRegister } from '@module-auth/hooks/useRegister';
@@ -40,7 +40,7 @@ type TypeFormData = {
 type TypeFormFields = {
     [Field in TypeFormFieldsName]: {
         name: Field;
-        elem: App.ModuleBase.Component.TypeInputElement;
+        elem: App.ModuleBase.Component.InputElement;
     };
 };
 
@@ -87,12 +87,12 @@ const onSubmit: SubmissionHandler = (data) => {
     hookRegister.mutate(data as TypeFormData, {
         onError: (error) => {
             switch (true) {
-                case isCallApiErrorByClient(error):
+                case isClientError(error):
                     ApiStatus.error = AuthLanguage.notify.signin.error;
                     break;
                 default:
                     ApiStatus.error = AuthLanguage.notify.server.error;
-                    delay(AppTimer.notifyDuration, resetError);
+                    delay(AppTimer.notifyDuration).then(() => resetError());
             }
             focusInput({ elem: FormFields.email.elem });
         },

@@ -5,18 +5,19 @@
  */
 
 /** libs */
+import Cookies from 'js-cookie';
 import { useRouter } from 'vue-router';
 import { useMutation } from '@tanstack/vue-query';
 
 /** constants */
-import { AppNotifyColor } from '@module-base/constants/AppNotifyColor';
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
+import { AppKey } from '@module-base/constants/env';
+import { AuthLanguage } from '@module-auth/constants/language';
 
 /** utils */
-import { isCallApiErrorByClient } from '@module-base/utils/isClientCallApiError';
+import { isClientError } from '@module-base/utils/axiosHelper';
 
 /** stores */
-import { useNotifyStore } from '@module-base/stores/useNotifyStore';
+import { useToastStore } from '@module-base/stores/useToastStore';
 import { useAuthStore } from '@module-auth/stores/useAuthStore';
 
 /** services */
@@ -27,25 +28,29 @@ import type { AxiosError } from 'axios';
 
 export function useSignin() {
     const { push } = useRouter();
-    const notifyStore = useNotifyStore();
+    const toast = useToastStore();
     const authStore = useAuthStore();
 
     return useMutation({
         mutationFn: authService.signin,
         onSuccess: (response) => {
-            authStore.signin(response.data);
+            const user = response.data.data;
+            const { token } = response.data.metadata;
+            Cookies.set(AppKey.email, user.email ?? '');
+            Cookies.set(AppKey.token, token.value);
+            authStore.setData({ user, token: token.value });
             push('/').then();
         },
         onError: (error: AxiosError) => {
-            let messageIntl: string;
+            let message: string;
             switch (true) {
-                case isCallApiErrorByClient(error):
-                    messageIntl = AuthLanguage.notify.signin.error;
+                case isClientError(error):
+                    message = AuthLanguage.notify.signin.error;
                     break;
                 default:
-                    messageIntl = AuthLanguage.notify.server.error;
+                    message = AuthLanguage.notify.server.error;
             }
-            notifyStore.show({ color: AppNotifyColor.error, messageIntl });
+            toast.error(message);
         },
     });
 }

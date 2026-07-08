@@ -17,7 +17,7 @@ import { visualizer as pluginVisualizer } from 'rollup-plugin-visualizer';
 /** module path */
 import tsPaths from './tsconfig.app.json' with { type: 'json' };
 
-/** Resolve tsconfig.json paths to alias key */
+/** Resolve tsconfig.json paths to the alias key */
 function resolveAlias() {
     const paths = Object.entries(tsPaths.compilerOptions.paths);
     const alias = {} as Record<string, string>;
@@ -42,9 +42,9 @@ export default ({ mode }: ConfigEnv) => {
 
     return defineConfig({
         plugins: [
-            pluginTailwindcss(),
             pluginVue(),
             pluginBasicSsl(),
+            pluginTailwindcss(),
             pluginVuetify({
                 autoImport: true,
                 styles: {
@@ -66,6 +66,7 @@ export default ({ mode }: ConfigEnv) => {
                 ...resolveAlias(),
                 vue: 'vue/dist/vue.esm-bundler.js',
             },
+            extensions: ['.mjs', '.mts', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue'],
         },
         build: {
             outDir: 'dist',

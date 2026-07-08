@@ -12,7 +12,7 @@ import { configure } from 'vee-validate';
 import { useRoute } from 'vue-router';
 
 /** constants */
-import { AuthRouterPath } from '@module-auth/constants/AuthRouterPath';
+import { AuthRouterPath } from '@module-auth/constants/path';
 
 /** components */
 const SigninForm = defineAsyncComponent(() => import('@module-auth/components/form/SigninForm.vue'));

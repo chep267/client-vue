@@ -8,40 +8,38 @@
 import { useMutation } from '@tanstack/vue-query';
 
 /** constants */
-import { AppNotifyColor } from '@module-base/constants/AppNotifyColor';
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
+import { AuthLanguage } from '@module-auth/constants/language';
 
 /** utils */
-import { isCallApiErrorByClient } from '@module-base/utils/isClientCallApiError';
-
-/** stores */
-import { useNotifyStore } from '@module-base/stores/useNotifyStore';
+import { isClientError } from '@module-base/utils/axiosHelper';
 
 /** services */
 import { authService } from '@module-auth/services';
+
+/** stores */
+import { useToastStore } from '@module-base/stores/useToastStore';
 
 /** types */
 import type { AxiosError } from 'axios';
 
 export function useRegister() {
-    const notifyStore = useNotifyStore();
+    const toast = useToastStore();
 
     return useMutation({
         mutationFn: authService.register,
         onSuccess: () => {
-            notifyStore.show({ color: AppNotifyColor.success, messageIntl: AuthLanguage.notify.register.success });
+            toast.success(AuthLanguage.notify.register.success);
         },
         onError: (error: AxiosError) => {
-            let messageIntl: string;
+            let message: string;
             switch (true) {
-                case isCallApiErrorByClient(error):
-                    messageIntl = AuthLanguage.notify.register.error;
+                case isClientError(error):
+                    message = AuthLanguage.notify.register.error;
                     break;
                 default:
-                    messageIntl = AuthLanguage.notify.server.error;
-                    break;
+                    message = AuthLanguage.notify.server.error;
             }
-            notifyStore.show({ color: AppNotifyColor.error, messageIntl });
+            toast.error(message);
         },
     });
 }

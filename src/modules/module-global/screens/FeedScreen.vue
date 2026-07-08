@@ -7,10 +7,10 @@
 
 import { onMounted, ref } from 'vue';
 import { delay } from '@module-base/utils/delay';
-import { BaseService } from '@module-base/services';
+import { ApiService } from '@module-base/services/api';
 
 const text = ref('fetching...');
-const callApi = () => new BaseService().get({ url: '/test/app/feed' });
+const callApi = () => new ApiService().get({ url: '/test/app/feed' });
 
 onMounted(async () => {
     const [res]: any = await Promise.all([callApi(), delay(1000)]);
@@ -19,7 +19,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="h-[1500px]">
+    <div class="h-375">
         {{ text }}
     </div>
 </template>

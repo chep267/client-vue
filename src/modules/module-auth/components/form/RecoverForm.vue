@@ -12,15 +12,15 @@ import Cookies from 'js-cookie';
 import clsx from 'clsx';
 
 /** constants */
-import { AppKey } from '@module-base/constants/AppKey';
-import { AppRegex } from '@module-base/constants/AppRegex';
-import { AppTimer } from '@module-base/constants/AppTimer';
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
+import { AppKey } from '@module-base/constants/env';
+import { AppRegex } from '@module-base/constants/regex';
+import { AppTimer } from '@module-base/constants/config';
+import { AuthLanguage } from '@module-auth/constants/language';
 
 /** utils */
 import { focusInput } from '@module-base/utils/focusInput';
 import { delay } from '@module-base/utils/delay';
-import { isCallApiErrorByClient } from '@module-base/utils/isClientCallApiError';
+import { isClientError } from '@module-base/utils/axiosHelper';
 
 /** hooks */
 import { useRecover } from '@module-auth/hooks/useRecover';
@@ -41,7 +41,7 @@ type TypeFormData = {
 type TypeFormFields = {
     [Field in TypeFormFieldsName]: {
         name: Field;
-        elem: App.ModuleBase.Component.TypeInputElement;
+        elem: App.ModuleBase.Component.InputElement;
     };
 };
 
@@ -83,12 +83,12 @@ const onSubmit: SubmissionHandler = (data) => {
     hookRecover.mutate(data as TypeFormData, {
         onError: (error) => {
             switch (true) {
-                case isCallApiErrorByClient(error):
+                case isClientError(error):
                     ApiStatus.error = AuthLanguage.notify.signin.error;
                     break;
                 default:
                     ApiStatus.error = AuthLanguage.notify.server.error;
-                    delay(AppTimer.notifyDuration, resetError);
+                    delay(AppTimer.notifyDuration).then(() => resetError());
             }
             focusInput({ elem: FormFields.email.elem });
         },

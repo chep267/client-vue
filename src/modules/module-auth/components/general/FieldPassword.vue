@@ -11,9 +11,9 @@ import { Field } from 'vee-validate';
 import { mdiEye, mdiEyeOff } from '@mdi/js';
 
 /** constants */
-import { AppRegex } from '@module-base/constants/AppRegex';
-import { BaseLanguage } from '@module-base/constants/BaseLanguage';
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
+import { AppRegex } from '@module-base/constants/regex';
+import { BaseLanguage } from '@module-base/constants/language';
+import { AuthLanguage } from '@module-auth/constants/language';
 
 /** utils */
 import { focusInput } from '@module-base/utils/focusInput';
@@ -30,7 +30,7 @@ type TypeFieldPasswordProps = {
 };
 
 type TypeFieldPasswordEmits = {
-    (e: 'update:ref', elem: App.ModuleBase.Component.TypeInputElement): void;
+    (e: 'update:ref', elem: App.ModuleBase.Component.InputElement): void;
     (
         e: 'update:model-value',
         value: any,
@@ -44,7 +44,7 @@ defineProps<TypeFieldPasswordProps>();
 const emits = defineEmits<TypeFieldPasswordEmits>();
 
 const visible = ref<boolean>(false);
-const inputRef = useTemplateRef<App.ModuleBase.Component.TypeInputElement>('input-ref');
+const inputRef = useTemplateRef<App.ModuleBase.Component.InputElement>('input-ref');
 
 const onSeen = () => {
     visible.value = !visible.value;

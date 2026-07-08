@@ -5,14 +5,12 @@
  */
 
 /** libs */
-import Cookies from 'js-cookie';
 import { createRouter, createWebHistory } from 'vue-router';
 
 /** constants */
-import { AppKey } from '@module-base/constants/AppKey';
-import { AppRouterPath } from '@module-base/constants/AppRouterPath';
-import { AuthRouterPath } from '@module-auth/constants/AuthRouterPath';
-import { AccountState } from '@module-auth/constants/AccountState';
+import { AccountState } from '@module-auth/constants/status';
+import { AuthRouterPath } from '@module-auth/constants/path';
+import { GlobalRouterPath } from '@module-global/constants/path';
 
 /** store */
 import { useAuthStore } from '@module-auth/stores/useAuthStore';
@@ -59,26 +57,26 @@ export const router = createRouter({
 
         /** main */
         {
-            name: AppRouterPath.feed,
-            path: AppRouterPath.feed,
+            name: GlobalRouterPath.feed,
+            path: GlobalRouterPath.feed,
             component: FeedScreen,
             meta: { requireAuth: true },
         },
         {
-            name: AppRouterPath.messenger,
-            path: AppRouterPath.messenger,
+            name: GlobalRouterPath.messenger,
+            path: GlobalRouterPath.messenger,
             component: MessengerScreen,
             meta: { requireAuth: true },
         },
         {
-            name: AppRouterPath.calendar,
-            path: AppRouterPath.calendar,
+            name: GlobalRouterPath.calendar,
+            path: GlobalRouterPath.calendar,
             component: CalendarScreen,
             meta: { requireAuth: true },
         },
         {
-            name: AppRouterPath.notFound,
-            path: AppRouterPath.notFound,
+            name: GlobalRouterPath.notFound,
+            path: GlobalRouterPath.notFound,
             component: NotFoundScreen,
             meta: { requireAuth: true },
         },
@@ -91,30 +89,29 @@ export const router = createRouter({
 });
 
 router.beforeEach((to) => {
-    const uid = Cookies.get(AppKey.uid);
-    const authStore = useAuthStore();
-    const accountState = authStore.isAuthentication
+    const { isAuthentication, token, setData } = useAuthStore();
+    const accountState = isAuthentication
         ? AccountState.signedIn
-        : Boolean(uid)
-          ? AccountState.reSignIn
-          : AccountState.signIn;
+        : Boolean(token)
+          ? AccountState.reSignin
+          : AccountState.signin;
 
     const requireAuth = Boolean(to.meta.requireAuth);
 
     switch (true) {
-        case accountState === AccountState.signIn && requireAuth: {
+        case accountState === AccountState.signin && requireAuth: {
             /** not logged in, return to log in  */
-            authStore.setPath(to.path);
+            setData({ prePath: to.path });
             return { path: AuthRouterPath.signin };
         }
-        case accountState === AccountState.reSignIn && to.path !== AuthRouterPath.start: {
+        case accountState === AccountState.reSignin && to.path !== AuthRouterPath.start: {
             /** already logged in, get session */
-            authStore.setPath(requireAuth ? to.path : AppRouterPath.home);
+            setData({ prePath: requireAuth ? to.path : GlobalRouterPath.home });
             return { path: AuthRouterPath.start };
         }
-        case accountState === AccountState.signedIn && (!requireAuth || to.path === AppRouterPath.home): {
+        case accountState === AccountState.signedIn && (!requireAuth || to.path === GlobalRouterPath.home): {
             /** logged in and go home */
-            return { path: AppRouterPath.defaultPath };
+            return { path: GlobalRouterPath.default };
         }
         default: // nothing
     }

@@ -9,14 +9,25 @@ import { defineStore } from 'pinia';
 import Cookies from 'js-cookie';
 
 /** constants */
-import { AppKey } from '@module-base/constants/AppKey';
+import { AppKey } from '@module-base/constants/env';
 
-export const useAuthStore = defineStore('auth-store', {
-    state: (): App.ModuleAuth.Store.TypeAuthStore => {
-        return {
-            prePath: '/',
-            user: null,
-        };
+/** utils */
+import { registerStore } from '@module-base/utils/store';
+
+const defaultData: Readonly<App.ModuleAuth.Store.AuthStore['data']> = {
+    user: null,
+    prePath: '/',
+    token: Cookies.get(AppKey.token) ?? '',
+};
+
+export const useAuthStore = defineStore<
+    'auth-store',
+    App.ModuleAuth.Store.AuthStore['data'],
+    App.ModuleAuth.Store.AuthStore['getter'],
+    App.ModuleAuth.Store.AuthStore['action']
+>('auth-store', {
+    state: () => {
+        return structuredClone(defaultData);
     },
     getters: {
         isAuthentication(state) {
@@ -24,18 +35,16 @@ export const useAuthStore = defineStore('auth-store', {
         },
     },
     actions: {
-        setPath(path: string) {
-            this.prePath = path || this.prePath;
+        setData(data) {
+            if (!data) return;
+            this.$patch(data);
         },
-        signin(payload: App.ModuleAuth.Api.TypeApiAuth['Signin']['Response']) {
-            const { user } = payload.data;
-            Cookies.set(AppKey.uid, user.uid);
-            Cookies.set(AppKey.email, user.email || '');
-            this.user = user;
-        },
-        signout() {
-            Cookies.remove(AppKey.uid);
-            this.user = null;
+        refreshToken() {
+            this.token = Cookies.get(AppKey.token) ?? '';
         },
     },
+});
+
+registerStore(() => {
+    useAuthStore().$reset();
 });

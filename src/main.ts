@@ -18,10 +18,11 @@ import { vuetify } from '@src/plugins/vuetify';
 import { router } from '@src/plugins/router';
 
 /** components */
-import App from '@src/App.vue';
+import App from '@src/plugins/App.vue';
 
 /** styles */
-import '@src/styles/main.scss';
+import '@src/styles/tailwind.css';
+import '@src/styles/main.css';
 
 const pinia = createPinia();
 const app = createApp(App);
@@ -32,9 +33,7 @@ app.use(VueQueryPlugin);
 app.use(vuetify);
 app.use(i18n);
 app.use(Particles, {
-    init: async (engine: any) => {
-        await loadSlim(engine);
-    },
+    init: loadSlim,
 });
 app.use(setupCalendar, {});
 app.mount('#root');

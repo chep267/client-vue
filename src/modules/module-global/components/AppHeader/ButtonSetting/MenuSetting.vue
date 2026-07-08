@@ -28,13 +28,12 @@ import {
 } from '@mdi/js';
 
 /** constants */
-import { BaseLanguage } from '@module-base/constants/BaseLanguage';
-import { AppKey } from '@module-base/constants/AppKey';
-import { AppScreenSize } from '@module-base/constants/AppScreenSize';
-import { LocaleObject } from '@module-base/constants/LocaleObject';
-import { ThemeObject } from '@module-base/constants/ThemeObject';
+import { BaseLanguage } from '@module-base/constants/language';
+import { AppKey } from '@module-base/constants/env';
+import { AppLocale } from '@module-base/constants/config';
+import { AppTheme } from '@module-base/constants/config';
 import { CalendarDisplay } from '@module-calendar/constants/CalendarDisplay';
-import { GlobalLanguage } from '@module-global/constants/GlobalLanguage';
+import { GlobalLanguage } from '@module-global/constants/language';
 import { CalendarLanguage } from '@module-calendar/constants/CalendarLanguage';
 
 /** utils */
@@ -125,48 +124,48 @@ const menuBase: TypeMenuData[] = [
         },
         subMenu: [
             {
-                id: ThemeObject.dark,
+                id: AppTheme.dark,
                 title: BaseLanguage.component.label.theme.dark,
                 icon: {
                     name: mdiWeatherNight,
                 },
-                onClick: () => setTheme(ThemeObject.dark),
+                onClick: () => setTheme(AppTheme.dark),
             },
             {
-                id: ThemeObject.light,
+                id: AppTheme.light,
                 title: BaseLanguage.component.label.theme.light,
                 icon: {
                     name: mdiWhiteBalanceSunny,
                     color: 'warning',
                 },
-                onClick: () => setTheme(ThemeObject.light),
+                onClick: () => setTheme(AppTheme.light),
             },
         ],
     },
     {
         id: 'languages',
-        title: BaseLanguage.component.label.language.router,
+        title: BaseLanguage.component.label.locale.router,
         icon: {
             name: mdiGoogleTranslate,
         },
         subMenu: [
             {
-                id: LocaleObject.vi,
-                title: BaseLanguage.component.label.language.vi,
+                id: AppLocale.vi,
+                title: BaseLanguage.component.label.locale.vi,
                 icon: {
                     name: flagIcon.vi,
                     size: 20,
                 },
-                onClick: () => setLocale(LocaleObject.vi),
+                onClick: () => setLocale(AppLocale.vi),
             },
             {
-                id: LocaleObject.en,
-                title: BaseLanguage.component.label.language.en,
+                id: AppLocale.en,
+                title: BaseLanguage.component.label.locale.en,
                 icon: {
                     name: flagIcon.en,
                     size: 20,
                 },
-                onClick: () => setLocale(LocaleObject.en),
+                onClick: () => setLocale(AppLocale.en),
             },
         ],
     },
@@ -212,12 +211,12 @@ const menuAuth = computed<TypeMenuData[]>(() => {
     ];
 });
 
-const setTheme = (value: App.ModuleBase.Data.TypeTheme) => {
+const setTheme = (value: App.ModuleBase.Data.Theme) => {
     Cookies.set(AppKey.theme, value);
     theme.change(value);
 };
 
-const setLocale = async (value: App.ModuleBase.Data.TypeLocale) => {
+const setLocale = async (value: App.ModuleBase.Data.Locale) => {
     await getMessage(value);
     Cookies.set(AppKey.locale, value);
     current.value = value;
@@ -231,7 +230,7 @@ const signOut = () => {
 </script>
 
 <template>
-    <v-card class="mx-auto" :width="AppScreenSize.AppBarExpandWidth">
+    <v-card class="mx-auto w-full">
         <v-list>
             <v-list-group v-for="menu in menuBase.concat(menuAuth)" :key="menu.id" :value="menu.id">
                 <template #activator="{ props: vListProps }">

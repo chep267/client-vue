@@ -14,29 +14,24 @@ import { useI18n } from 'vue-i18n';
 import { mdiChevronTripleLeft, mdiChevronTripleRight, mdiChevronDoubleLeft, mdiChevronDoubleRight } from '@mdi/js';
 
 /** constants */
-import { AppScreenSize } from '@module-base/constants/AppScreenSize';
-import { AppSiderState } from '@module-base/constants/AppSiderState';
-import { LocaleObject } from '@module-base/constants/LocaleObject';
+import { AppLocale } from '@module-base/constants/config';
 
 /** hooks */
 import { useCalendarStore } from '@module-calendar/hooks/useCalendarStore';
-import { useSiderStore } from '@module-base/stores/useSiderStore';
 import { CalendarLanguage } from '@module-calendar/constants/CalendarLanguage';
 
 const { t, locale } = useI18n();
-const siderStore = useSiderStore();
 const calendarStore = useCalendarStore();
 
-const { siderState } = storeToRefs(siderStore);
 const { day } = storeToRefs(calendarStore);
 const sizeIcon = 24;
 
-const miniMode = computed(() => siderState.value === AppSiderState.hidden || siderState.value === AppSiderState.force);
+const miniMode = false;
 
 const isToday = computed(() => calendarStore.isToday(day.value));
 
 const titleCalendar = computed(() => {
-    const month = day.value.format(locale.value === LocaleObject.en ? 'MMMM' : 'MM');
+    const month = day.value.format(locale.value === AppLocale.en ? 'MMMM' : 'MM');
     const year = day.value.format('YYYY');
     return t(CalendarLanguage.component.label.calendarInfo.title, { month, year });
 });
@@ -55,7 +50,6 @@ const onChangeDay = (mode: 'prev' | 'next' | 'today', type?: 'month' | 'year') =
             'relative flex w-full flex-row justify-between gap-2 p-3': true,
             'flex-col-reverse px-1': miniMode,
         }"
-        :style="`min-height: ${AppScreenSize.CalendarSelectHeight}px`"
     >
         <v-btn
             :disabled="isToday"
@@ -84,7 +78,7 @@ const onChangeDay = (mode: 'prev' | 'next' | 'today', type?: 'month' | 'year') =
             <div
                 :class="{
                     'line-clamp-2 text-center': true,
-                    'sm:min-w-[270px]': true, // tablet
+                    'tablet:min-w-70': true,
                 }"
             >
                 <span class="primary-text text-2xl">{{ titleCalendar }}</span>

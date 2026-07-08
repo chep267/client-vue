@@ -7,24 +7,17 @@
 
 /** libs */
 import { defineAsyncComponent } from 'vue';
-import { storeToRefs } from 'pinia';
-
-/** hooks */
-import { useAuthStore } from '@module-auth/stores/useAuthStore';
 
 /** lazy components */
 const AppHeader = defineAsyncComponent(() => import('@module-global/components/AppHeader/index.vue'));
-const AppSider = defineAsyncComponent(() => import('@module-global/components/AppSider/index.vue'));
+const AppSidebar = defineAsyncComponent(() => import('@module-global/components/AppSidebar/index.vue'));
 const AppMain = defineAsyncComponent(() => import('@module-global/components/AppMain.vue'));
-
-const authStore = useAuthStore();
-const { isAuthentication } = storeToRefs(authStore);
 </script>
 
 <template>
     <v-app class="h-screen w-screen">
         <AppHeader />
-        <AppSider v-if="isAuthentication" />
+        <AppSidebar />
         <AppMain />
     </v-app>
 </template>

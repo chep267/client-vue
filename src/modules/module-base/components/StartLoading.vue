@@ -6,12 +6,12 @@
  */
 
 /** constants */
-import { BaseLanguage } from '@module-base/constants/BaseLanguage';
+import { BaseLanguage } from '@module-base/constants/language';
 </script>
 
 <template>
     <div class="fixed top-0 left-0 z-1 h-screen w-screen">
-        <div class="start-elem">
+        <div class="start-elem select-none">
             <span class="text-start">{{ $t(BaseLanguage.component.label.start) }}</span>
             <span class="text-loading" />
         </div>

@@ -5,60 +5,56 @@
  */
 
 /** libs */
+import Cookies from 'js-cookie';
 import { useRouter } from 'vue-router';
 import { useMutation } from '@tanstack/vue-query';
-import Cookies from 'js-cookie';
 
 /** constants */
-import { AppKey } from '@module-base/constants/AppKey';
-import { AppTimer } from '@module-base/constants/AppTimer';
-import { AppNotifyColor } from '@module-base/constants/AppNotifyColor';
-import { AuthRouterPath } from '@module-auth/constants/AuthRouterPath';
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
+import { AppKey } from '@module-base/constants/env';
+import { AuthRouterPath } from '@module-auth/constants/path';
+import { AuthLanguage } from '@module-auth/constants/language';
 
 /** utils */
-import { delay } from '@module-base/utils/delay';
-import { isCallApiErrorByClient } from '@module-base/utils/isClientCallApiError';
-
-/** stores */
-import { useNotifyStore } from '@module-base/stores/useNotifyStore';
-import { useAuthStore } from '@module-auth/stores/useAuthStore';
+import { isClientError } from '@module-base/utils/axiosHelper';
 
 /** services */
 import { authService } from '@module-auth/services';
+
+/** stores */
+import { useAuthStore } from '@module-auth/stores/useAuthStore';
+import { useToastStore } from '@module-base/stores/useToastStore';
 
 /** types */
 import type { AxiosError } from 'axios';
 
 export function useRestart() {
     const { push } = useRouter();
-    const notifyStore = useNotifyStore();
+    const toast = useToastStore();
     const authStore = useAuthStore();
-    const uid = Cookies.get(AppKey.uid) || '';
 
-    const hookRestart = useMutation({
-        mutationFn: () => authService.restart({ uid }),
+    return useMutation({
+        mutationFn: authService.restart,
         onSuccess: (response) => {
-            let exp = response.data.data.token.exp;
-            exp = isNaN(exp) ? AppTimer.restart : exp;
-            authStore.signin(response.data);
-            push(authStore.prePath).then(() => delay(exp - 3000 * 60, () => hookRestart.mutate()));
+            const user = response.data.data;
+            const { token } = response.data.metadata;
+            Cookies.set(AppKey.token, token.value);
+            authStore.setData({ user, token: token.value });
         },
         onError: (error: AxiosError) => {
-            Cookies.remove(AppKey.uid);
-            let messageIntl: string;
+            let message: string;
             switch (true) {
-                case isCallApiErrorByClient(error):
-                    messageIntl = AuthLanguage.notify.refresh.error;
+                case isClientError(error):
+                    message = AuthLanguage.notify.refresh.error;
                     break;
                 default:
-                    messageIntl = AuthLanguage.notify.server.error;
+                    message = AuthLanguage.notify.server.error;
                     break;
             }
-            notifyStore.show({ color: AppNotifyColor.error, messageIntl });
+
+            toast.error(message);
+            Cookies.remove(AppKey.token);
+            authStore.setData({ user: null, prePath: '/' });
             push(AuthRouterPath.signin).then();
         },
     });
-
-    return hookRestart;
 }

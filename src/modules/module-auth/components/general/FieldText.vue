@@ -10,7 +10,7 @@ import { useTemplateRef, watchEffect } from 'vue';
 import { Field } from 'vee-validate';
 
 /** constants */
-import { BaseLanguage } from '@module-base/constants/BaseLanguage';
+import { BaseLanguage } from '@module-base/constants/language';
 
 /** type */
 import type { RuleExpression, FieldContext } from 'vee-validate';
@@ -24,7 +24,7 @@ type TypeFieldTextProps = {
 };
 
 type TypeFieldTextEmits = {
-    (e: 'update:ref', elem: App.ModuleBase.Component.TypeInputElement): void;
+    (e: 'update:ref', elem: App.ModuleBase.Component.InputElement): void;
     (
         e: 'update:model-value',
         value: any,
@@ -37,7 +37,7 @@ defineOptions({ name: 'FieldText', inheritAttrs: true });
 defineProps<TypeFieldTextProps>();
 const emits = defineEmits<TypeFieldTextEmits>();
 
-const inputRef = useTemplateRef<App.ModuleBase.Component.TypeInputElement>('input-ref');
+const inputRef = useTemplateRef<App.ModuleBase.Component.InputElement>('input-ref');
 
 watchEffect(() => {
     emits('update:ref', inputRef.value);

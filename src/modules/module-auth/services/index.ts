@@ -5,66 +5,66 @@
  */
 
 /** constants */
-import { AuthApiPath } from '@module-auth/constants/AuthApiPath';
+import { AuthApiPath } from '@module-auth/constants/path';
 
 /** services */
-import { BaseService } from '@module-base/services';
+import { ApiService } from '@module-base/services/api';
 
-class AuthService extends BaseService {
+class AuthService extends ApiService {
     constructor(url = AuthApiPath.root) {
         super(url);
     }
 
-    public signin = (data: App.ModuleAuth.Api.TypeApiAuth['Signin']['Payload']) => {
+    public signin = (payload: App.ModuleAuth.Api.AuthService['Signin']['Payload']) => {
         return this.withDelay(
             this.post<
-                App.ModuleAuth.Api.TypeApiAuth['Signin']['Response'],
-                App.ModuleAuth.Api.TypeApiAuth['Signin']['Payload']
-            >(data, {
+                App.ModuleAuth.Api.AuthService['Signin']['Response'],
+                App.ModuleAuth.Api.AuthService['Signin']['Payload']
+            >(payload, {
                 url: AuthApiPath.signin,
             })
         );
     };
 
-    public signout = (data: App.ModuleAuth.Api.TypeApiAuth['Signout']['Payload']) => {
+    public signout = (payload: App.ModuleAuth.Api.AuthService['Signout']['Payload']) => {
         return this.withDelay(
             this.post<
-                App.ModuleAuth.Api.TypeApiAuth['Signout']['Response'],
-                App.ModuleAuth.Api.TypeApiAuth['Signout']['Payload']
-            >(data, {
+                App.ModuleAuth.Api.AuthService['Signout']['Response'],
+                App.ModuleAuth.Api.AuthService['Signout']['Payload']
+            >(payload, {
                 url: AuthApiPath.signout,
             })
         );
     };
 
-    public restart = (data: App.ModuleAuth.Api.TypeApiAuth['Restart']['Payload']) => {
+    public restart = (payload: App.ModuleAuth.Api.AuthService['Restart']['Payload']) => {
         return this.withDelay(
             this.post<
-                App.ModuleAuth.Api.TypeApiAuth['Restart']['Response'],
-                App.ModuleAuth.Api.TypeApiAuth['Restart']['Payload']
-            >(data, {
+                App.ModuleAuth.Api.AuthService['Restart']['Response'],
+                App.ModuleAuth.Api.AuthService['Restart']['Payload']
+            >(payload, {
                 url: AuthApiPath.restart,
             })
         );
     };
 
-    public register = (data: App.ModuleAuth.Api.TypeApiAuth['Register']['Payload']) => {
+    public register = (payload: App.ModuleAuth.Api.AuthService['Register']['Payload']) => {
         return this.withDelay(
             this.post<
-                App.ModuleAuth.Api.TypeApiAuth['Register']['Response'],
-                App.ModuleAuth.Api.TypeApiAuth['Register']['Payload']
-            >(data, {
+                App.ModuleAuth.Api.AuthService['Register']['Response'],
+                App.ModuleAuth.Api.AuthService['Register']['Payload']
+            >(payload, {
                 url: AuthApiPath.register,
             })
         );
     };
 
-    public recover = (data: App.ModuleAuth.Api.TypeApiAuth['Recover']['Payload']) => {
+    public recover = (payload: App.ModuleAuth.Api.AuthService['Recover']['Payload']) => {
         return this.withDelay(
             this.post<
-                App.ModuleAuth.Api.TypeApiAuth['Recover']['Response'],
-                App.ModuleAuth.Api.TypeApiAuth['Recover']['Payload']
-            >(data, {
+                App.ModuleAuth.Api.AuthService['Recover']['Response'],
+                App.ModuleAuth.Api.AuthService['Recover']['Payload']
+            >(payload, {
                 url: AuthApiPath.recover,
             })
         );

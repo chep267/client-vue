@@ -10,8 +10,8 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
 /** constants */
-import { AuthLanguage } from '@module-auth/constants/AuthLanguage';
-import { AuthRouterPath } from '@module-auth/constants/AuthRouterPath';
+import { AuthLanguage } from '@module-auth/constants/language';
+import { AuthRouterPath } from '@module-auth/constants/path';
 
 const route = useRoute();
 

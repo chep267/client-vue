@@ -1,12 +1,15 @@
 {
     "extends": "@vue/tsconfig/tsconfig.dom.json",
     "include": ["src/**/*", "test/**/*"],
-    "exclude": ["src/**/__tests__/*", "node_modules", "dist"],
+    "exclude": ["node_modules", "dist"],
     "compilerOptions": {
         "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
         "target": "ESNext",
         "lib": ["ES2024", "ESNext", "DOM", "DOM.Iterable"],
         "types": ["vuetify", "vite/client", "node", "vitest/globals"],
+        "noImplicitAny": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
 
         "strict": true,
         "noUnusedLocals": true,
@@ -22,13 +25,13 @@
 
         "paths": {
             "@src/*": ["./src/*"],
-            "@root/*": ["./src/root/*"],
+            "@tests/*": ["./tests/*"],
             "@langs/*": ["./src/langs/*"],
             "@modules/*": ["./src/modules/*"],
             "@module-base/*": ["./src/modules/module-base/*"],
-            "@module-global/*": ["./src/modules/module-global/*"],
             "@module-user/*": ["./src/modules/module-user/*"],
             "@module-auth/*": ["./src/modules/module-auth/*"],
+            "@module-global/*": ["./src/modules/module-global/*"],
             "@module-calendar/*": ["./src/modules/module-calendar/*"]
         }
     }

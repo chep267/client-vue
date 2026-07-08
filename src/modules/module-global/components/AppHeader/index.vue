@@ -5,11 +5,8 @@
  *
  */
 
-/** libs */
-import clsx from 'clsx';
-
-/** constants */
-import { AppScreenSize } from '@module-base/constants/AppScreenSize';
+/** utils */
+import { cn } from '@module-base/utils/shadcn';
 
 /** components */
 import AppLogo from '@module-global/components/AppHeader/AppLogo.vue';
@@ -20,15 +17,13 @@ import ButtonDev from '@module-global/components/AppHeader/ButtonDev.vue';
 </script>
 
 <template>
-    <v-app-bar :height="AppScreenSize.HeaderHeight" :class="clsx('group', 'text-main', 'dark:text-white')">
+    <v-app-bar :class="cn('group', 'h-(--app-size-height-header)', 'text-main', 'dark:text-white')">
         <template #prepend>
             <AppLogo />
         </template>
-        <v-app-bar-title>
-            <div :class="clsx('flex items-center', 'gap-10')">
-                <AppName />
-                <AppTimer class="max-sm:invisible" />
-            </div>
+        <v-app-bar-title class="ms-2">
+            <AppName />
+            <AppTimer class="max-tablet:invisible" />
         </v-app-bar-title>
         <template #append>
             <ButtonDev />
@@ -40,5 +35,10 @@ import ButtonDev from '@module-global/components/AppHeader/ButtonDev.vue';
 <style scoped lang="scss">
 :deep(.v-toolbar__prepend) {
     margin-inline: calc(var(--spacing) * 3) auto;
+}
+:deep(.v-toolbar-title__placeholder) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 10);
 }
 </style>
