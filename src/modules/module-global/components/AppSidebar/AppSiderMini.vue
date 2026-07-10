@@ -24,7 +24,7 @@ const authStore = useAuthStore();
 const { isAuthentication } = storeToRefs(authStore);
 
 const tab = computed(() => {
-    return SidebarItems.find(({ path }) => route.path.includes(path))?.path ?? '';
+    return SidebarItems.find(({ path }) => route.path.startsWith(path))?.path ?? '';
 });
 </script>
 
@@ -35,11 +35,11 @@ const tab = computed(() => {
             cn(
                 'sticky top-(--app-size-height-header) h-(--app-size-height-sidebar-mini)',
                 'z-(--z-index-header) overscroll-contain rounded-none',
-                'tablet:hidden'
+                'mobile:hidden'
             )
         "
     >
-        <v-tabs v-model="tab" slider-color="primary" align-tabs="center" show-arrows center-active grow>
+        <v-tabs :model-value="tab" slider-color="primary" align-tabs="center" show-arrows center-active grow>
             <v-tab v-for="app in SidebarItems" :key="app.path" :aria-label="app.path" :to="app.path" :value="app.path">
                 <v-icon :icon="app.icon" :color="tab === app.path ? 'primary' : undefined" size="24" />
             </v-tab>

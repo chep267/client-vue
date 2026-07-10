@@ -5,18 +5,9 @@
  *
  */
 
-import { onMounted, ref } from 'vue';
-import { delay } from '@module-base/utils/delay';
-import { ApiService } from '@module-base/services/api';
+import { ref } from 'vue';
 
 const text = ref('fetching...');
-
-const callApi = () => new ApiService().get({ url: '/test/app/messenger' });
-
-onMounted(async () => {
-    const [res]: any = await Promise.all([callApi(), delay(1000)]);
-    text.value = res.data.message;
-});
 </script>
 
 <template>

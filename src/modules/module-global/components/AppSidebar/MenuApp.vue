@@ -6,7 +6,7 @@
  */
 
 /** libs */
-import { ref, watch } from 'vue';
+import { ref, watchEffect } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 
 /** constants */
@@ -14,7 +14,7 @@ import { GlobalRouterPath } from '@module-global/constants/path';
 import { SidebarItems } from '@module-global/constants/SidebarItems';
 
 defineProps<{
-    disabledTooltip?: boolean;
+    open?: boolean;
 }>();
 
 const route = useRoute();
@@ -22,8 +22,8 @@ const { push } = useRouter();
 
 const tabs = ref<string[]>([GlobalRouterPath.default]);
 
-watch(route, () => {
-    tabs.value = [SidebarItems.find(({ path }) => route.path.includes(path))?.path || GlobalRouterPath.default];
+watchEffect(() => {
+    tabs.value = [SidebarItems.find(({ path }) => route.path.startsWith(path))?.path || GlobalRouterPath.default];
 });
 </script>
 
@@ -34,7 +34,7 @@ watch(route, () => {
             :key="app.path"
             :aria-label="app.name"
             :text="$t(app.name)"
-            :disabled="disabledTooltip"
+            :disabled="open"
         >
             <template #activator="{ props }">
                 <v-list-item

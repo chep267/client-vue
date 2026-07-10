@@ -8,11 +8,11 @@
 /** libs */
 import { mdiChevronTripleLeft, mdiChevronTripleRight } from '@mdi/js';
 
+defineOptions({ name: 'SidebarTrigger', inheritAttrs: true });
 defineProps<{
     disabled?: boolean;
     open?: boolean;
 }>();
-
 defineEmits<{
     (e: 'on-click'): void;
 }>();
@@ -21,14 +21,14 @@ defineEmits<{
 <template>
     <v-btn
         v-bind="$attrs"
-        aria-label="toggle sider"
-        class="h-10 w-full min-w-0 rounded-none shadow-none"
+        aria-label="sidebar-trigger"
+        class="hover:*:text-main h-10 w-full min-w-0 rounded-none shadow-none"
         :disabled="disabled"
         @click.stop="$emit('on-click')"
     >
         <v-icon
             :icon="open ? mdiChevronTripleLeft : mdiChevronTripleRight"
-            :color="disabled ? 'disabled' : 'primary'"
+            :color="disabled ? 'disabled' : ''"
             size="24"
         />
     </v-btn>

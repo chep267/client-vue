@@ -1,4 +1,10 @@
 <script setup lang="ts">
+/**
+ *
+ * @author dongntd267@gmail.com
+ *
+ */
+
 /** libs */
 import { useI18n } from 'vue-i18n';
 import { VTextField } from 'vuetify/components/VTextField';

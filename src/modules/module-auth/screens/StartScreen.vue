@@ -22,5 +22,5 @@ onMounted(() => {
 </script>
 
 <template>
-    <StartLoading />
+    <start-loading />
 </template>

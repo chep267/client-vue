@@ -12,7 +12,7 @@ import { storeToRefs } from 'pinia';
 import { useAuthStore } from '@module-auth/stores/useAuthStore';
 
 /** components */
-import Sidebar from '@module-base/components/Sidebar/Sidebar.vue';
+import SidebarContainer from '@module-base/components/Sidebar/index.vue';
 import SidebarTrigger from '@module-base/components/Sidebar/SidebarTrigger.vue';
 import MenuApp from '@module-global/components/AppSidebar/MenuApp.vue';
 
@@ -21,12 +21,12 @@ const { isAuthentication } = storeToRefs(authStore);
 </script>
 
 <template>
-    <sidebar v-if="isAuthentication">
-        <template #sidebar-trigger="{ open, disabled, toggle }">
-            <sidebar-trigger :open :disabled @on-click="toggle" />
+    <sidebar-container v-if="isAuthentication">
+        <template #sidebar-trigger="{ attrs, props, emits }">
+            <sidebar-trigger v-bind.attr="attrs" v-bind.prop="props" v-on="emits" />
         </template>
-        <template #sidebar-content="{ open }">
-            <menu-app :disabled-tooltip="open" />
+        <template #sidebar-content="{ attrs, props }">
+            <menu-app v-bind.attr="attrs" v-bind.prop="props" />
         </template>
-    </sidebar>
+    </sidebar-container>
 </template>

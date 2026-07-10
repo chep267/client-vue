@@ -26,20 +26,34 @@ watchEffect(() => {
 
 <template>
     <v-navigation-drawer
+        data-slot="sidebar-container"
         :rail="currentState === SidebarState.force || currentState === SidebarState.collapse"
         :permanent="currentState !== SidebarState.hidden"
     >
         <slot
             name="sidebar-trigger"
-            :open="currentState === SidebarState.expand"
-            :disabled="query.isTablet || query.isMobile"
-            :toggle="
-                () => {
+            :attrs="{
+                ['data-slot']: 'sidebar-trigger',
+            }"
+            :props="{
+                open: currentState === SidebarState.expand,
+                disabled: query.isTablet || query.isMobile,
+            }"
+            :emits="{
+                ['on-click']: () => {
                     currentState = currentState === SidebarState.expand ? SidebarState.collapse : SidebarState.expand;
-                }
-            "
+                },
+            }"
         />
-        <v-divider v-if="$slots['sidebar-trigger']" v-once />
-        <slot name="sidebar-content" :open="currentState === SidebarState.expand" />
+        <v-divider v-if="$slots['sidebar-trigger']" />
+        <slot
+            name="sidebar-content"
+            :attrs="{
+                ['data-slot']: 'sidebar-content',
+            }"
+            :props="{
+                open: currentState === SidebarState.expand,
+            }"
+        />
     </v-navigation-drawer>
 </template>

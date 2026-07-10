@@ -39,6 +39,7 @@ export function useRestart() {
             const { token } = response.data.metadata;
             Cookies.set(AppKey.token, token.value);
             authStore.setData({ user, token: token.value });
+            push(authStore.prePath);
         },
         onError: (error: AxiosError) => {
             let message: string;
@@ -54,7 +55,7 @@ export function useRestart() {
             toast.error(message);
             Cookies.remove(AppKey.token);
             authStore.setData({ user: null, prePath: '/' });
-            push(AuthRouterPath.signin).then();
+            push(AuthRouterPath.signin);
         },
     });
 }

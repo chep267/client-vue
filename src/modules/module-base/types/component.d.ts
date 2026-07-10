@@ -69,3 +69,15 @@ export interface BigdataStore<Data extends Bigdata = Bigdata> {
 export interface ComponentWithBigdataStoreProps<Data extends Bigdata = Bigdata> {
     store: UseBoundStore<StoreApi<BigdataStore<Data>>>;
 }
+
+/** * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/** virtual table */
+export interface VirtualTableProps<Data = unknown> {
+    class?: string;
+    items?: Data[];
+    columns?: {
+        title: string;
+        value: Data extends Record<string, unknown> ? Exclude<keyof Data, number | symbol> : string;
+        sortable?: boolean;
+    }[];
+}

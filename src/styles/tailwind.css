@@ -188,7 +188,7 @@
         @apply select-none;
     }
     a {
-        @apply text-main no-underline;
+        @apply no-underline;
     }
     body {
         @apply bg-background text-foreground overscroll-none scroll-smooth;
