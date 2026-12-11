@@ -43,7 +43,7 @@ export default ({ mode }: ConfigEnv) => {
     return defineConfig({
         plugins: [
             pluginVue(),
-            pluginBasicSsl(),
+            config.isDevMode ? pluginBasicSsl() : undefined,
             pluginTailwindcss(),
             pluginVuetify({
                 autoImport: true,
@@ -53,13 +53,15 @@ export default ({ mode }: ConfigEnv) => {
             }),
             config.isGzip
                 ? pluginViteCompression({
-                      algorithm: 'gzip', // Use gzip compression
-                      ext: '.gz', // Output extension
-                      threshold: 10240, // Only compress files larger than 10KB
-                      deleteOriginFile: false, // Keep original files
+                      algorithm: 'gzip',
+                      ext: '.gz',
+                      threshold: 10240,
+                      deleteOriginFile: false,
                   })
                 : undefined,
-            config.isDevMode ? pluginVisualizer({ filename: 'stats.html', open: false }) : undefined,
+            config.isDevMode
+                ? pluginVisualizer({ filename: 'stats.html', open: true, gzipSize: true, brotliSize: true })
+                : undefined,
         ],
         resolve: {
             alias: {
@@ -76,6 +78,13 @@ export default ({ mode }: ConfigEnv) => {
             chunkSizeWarningLimit: 500,
             assetsInlineLimit: 4096,
             cssCodeSplit: true,
+            rollupOptions: {
+                treeshake: true,
+                output: {
+                    codeSplitting: true,
+                    minifyInternalExports: true,
+                },
+            },
         },
         server: {
             host: config.host,
@@ -84,12 +93,6 @@ export default ({ mode }: ConfigEnv) => {
         },
         optimizeDeps: {
             include: ['vue', 'vuetify'],
-            rolldownOptions: {
-                treeshake: true,
-                output: {
-                    minifyInternalExports: true,
-                },
-            },
         },
     });
 };

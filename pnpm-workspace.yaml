@@ -8,3 +8,7 @@ onlyBuiltDependencies:
     - '@tsparticles/engine'
     - esbuild
     - vue-demi
+overrides:
+  glob@>=9.0.0 <=14.0.1: ^14.0.2
+  minimatch@<11.0.1: ^11.0.1
+  ws@>=8.0.0 <8.23.0: ^8.23.0
